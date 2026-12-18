@@ -158,25 +158,33 @@ body.aula{background:var(--osso);color:var(--tinta)}
 .q{border:0;border-top:1.5px solid var(--tinta);margin-top:38px;padding-top:18px}
 .q legend{float:left;width:100%;font-family:var(--serif);font-weight:900;font-size:24px;line-height:1.25;margin-bottom:16px;display:grid;grid-template-columns:54px 1fr}
 .q .qn{font-style:italic;font-size:40px;line-height:.9;color:var(--terracota)}
-.op{clear:both;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:start;padding:14px 14px;border:1px solid var(--papel-fio);border-top:0;cursor:pointer;font-size:17.5px;line-height:1.45}
+.op{clear:both;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:start;padding:13px 0;border:0;border-bottom:1px solid var(--papel-fio);cursor:pointer;font-size:17.5px;line-height:1.45;color:var(--tinta-suave)}
 .q legend+.op{border-top:1px solid var(--papel-fio)}
-.op:hover{background:#ecdfc4}
+.op:hover{color:var(--tinta)}
 .op input{position:absolute;opacity:0}
-.op .l{width:28px;height:28px;border:1.5px solid var(--tinta);display:grid;place-items:center;font-weight:700;font-size:14px}
-.op:has(input:checked){background:#ecdfc4}
-.op:has(input:checked) .l{background:var(--tinta);color:var(--osso)}
-.op:has(input:focus-visible){outline:2px solid var(--laranja);outline-offset:-2px}
-.op .marca-r{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-.conferido .op{cursor:default}.conferido .op:hover{background:transparent}.conferido .op:has(input:checked):hover{background:#ecdfc4}
-.op.certa{box-shadow:inset 4px 0 0 var(--tinta)}.op.certa .marca-r::after{content:"✓ Certa"}
-.op.errada{box-shadow:inset 4px 0 0 var(--terracota)}.op.errada .marca-r::after{content:"✕ Sua resposta";color:#9c3d1c}
+.op .l{width:26px;height:26px;border:1px solid var(--papel-fio);display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--tinta)}
+.op:hover .l{border-color:var(--tinta)}
+.op:has(input:checked){color:var(--tinta)}
+.op:has(input:checked) .l{background:var(--tinta);border-color:var(--tinta);color:var(--osso)}
+.op:has(input:focus-visible){outline:2px solid var(--laranja);outline-offset:2px}
+.op .marca-r{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;padding-top:4px}
+.conferido .op{cursor:default}.conferido .op:hover{color:var(--tinta-suave)}.conferido .op:hover .l{border-color:var(--papel-fio)}
+.conferido .op.certa,.conferido .op.errada{color:var(--tinta)}
+.op.certa .l{background:var(--tinta);border-color:var(--tinta);color:var(--osso)}.op.certa .marca-r::after{content:"✓ Certa"}
+.conferido .op.errada .l{background:var(--terracota);border-color:var(--terracota);color:var(--osso)}.op.errada .marca-r::after{content:"Sua resposta";color:var(--terracota)}
 .exp{clear:both;margin-top:14px;font-size:16px;line-height:1.55;color:var(--tinta-suave);padding-left:54px}
 .exp b{color:var(--tinta)}
-#conferir{margin-top:38px;padding:16px 30px;font-size:15px}
-.falta{margin-top:26px;font-weight:700;color:#9c3d1c}
-.resultado{margin-top:44px;background:var(--tinta);color:var(--areia);padding:34px 36px}
-.resultado h2{font-family:var(--serif);font-weight:900;font-size:40px;line-height:1.05;color:var(--osso);margin:10px 0 10px}
-.resultado .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+#conferir{margin-top:38px;padding:15px 28px;font-size:15px}
+.falta{margin-top:26px;font-weight:700;color:var(--terracota)}
+.resultado{margin:40px 0 8px;border-top:1.5px solid var(--tinta);padding-top:22px}
+.resultado:focus{outline:0}
+.placar{font-family:var(--serif);font-weight:900;line-height:.9;color:var(--terracota);margin-bottom:14px}
+.placar b{font-size:88px}.placar span{font-size:36px;color:var(--tinta-suave);margin-left:4px}
+.resultado h2{font-family:var(--serif);font-weight:900;font-size:34px;line-height:1.1;color:var(--tinta);margin:8px 0 8px}
+.resultado p#res-p{font-size:17px;color:var(--tinta-suave);max-width:620px}
+.resultado .acoes{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:24px}
+.lnk{font:700 14px var(--sans);letter-spacing:.04em;color:var(--tinta);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--terracota);text-underline-offset:5px;text-decoration-thickness:1.5px}
+.lnk:hover{color:var(--terracota)}
 .botao.fio-claro{background:transparent;box-shadow:inset 0 0 0 1.5px var(--terracota);color:var(--osso)}
 .botao.fio-claro:hover{background:rgba(200,83,42,.2)}
 .aulas li.quizli{border-top:1px solid var(--fio)}.aulas li.quizli .i{letter-spacing:.1em;text-transform:uppercase;font-size:11px}
@@ -217,7 +225,7 @@ body.aula{background:var(--osso);color:var(--tinta)}
  .aulas,.sub4{padding-left:0}
  .grade{grid-template-columns:1fr;gap:28px}.direita{position:static;order:3}
  .texto p{font-size:18px}.marca span{display:none}.marca b{white-space:nowrap}.topo .wrap{padding:0 18px}.topo nav .botao{padding:10px 12px;font-size:13px;white-space:nowrap}
- .q legend{font-size:21px;grid-template-columns:42px 1fr}.exp{padding-left:0}.op{grid-template-columns:30px 1fr}.op .marca-r{grid-column:2}.resultado{padding:26px 22px}.resultado h2{font-size:32px}
+ .q legend{font-size:21px;grid-template-columns:42px 1fr}.exp{padding-left:0}.op{grid-template-columns:30px 1fr}.op .marca-r{grid-column:2;padding-top:0}.placar b{font-size:72px}.resultado h2{font-size:28px}
  .artigo{grid-template-columns:1fr}.capa-pdf{max-width:180px}
  .video .toca i{width:52px;height:52px}.video .toca{font-size:14px;gap:12px}
 }
@@ -249,3 +257,6 @@ body.aula{background:var(--osso);color:var(--tinta)}
 .topo nav a,.topo .marca span{white-space:nowrap}.topo nav{flex-shrink:0}
 @media (max-width:1240px){.topo .marca span{display:none}.topo nav{gap:18px}}
 @media (max-width:1000px){.topo nav a[href$="#como"],.topo nav a[href$="#livro"]{display:none}}
+:lang(en) .op.certa .marca-r::after{content:"✓ Correct"}:lang(en) .op.errada .marca-r::after{content:"Your answer"}
+:lang(es) .op.certa .marca-r::after{content:"✓ Correcta"}:lang(es) .op.errada .marca-r::after{content:"Tu respuesta"}
+#res-rot{position:absolute;left:-9999px}

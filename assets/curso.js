@@ -51,11 +51,11 @@ if(fq){
     const ok=n>=min,s=ler();s.quiz=s.quiz||{};
     if(ok||!(s.quiz[fq.dataset.id]&&s.quiz[fq.dataset.id].ok)) s.quiz[fq.dataset.id]={acertos:n,de:qs.length,ok:ok,quando:new Date().toISOString().slice(0,10)};
     gravar(s);
-    document.getElementById('res-rot').textContent=n+TX.acertos.replace('{t}',qs.length);
+    document.getElementById('res-n').textContent=n;document.getElementById('res-rot').textContent=n+TX.acertos.replace('{t}',qs.length);
     document.getElementById('res-t').textContent=ok?TX.ok:TX.rever;
     document.getElementById('res-p').textContent=ok?TX.okp.replace('{m}',fq.dataset.id.slice(1)):TX.reverp.replace('{n}',min);
     document.getElementById('res-cert').hidden=!ok;document.getElementById('conferir').hidden=true;
-    const r=document.getElementById('res');r.hidden=false;r.focus();r.scrollIntoView({block:'center'});pintar();});
+    const r=document.getElementById('res');fq.prepend(r);r.hidden=false;r.focus({preventScroll:true});r.scrollIntoView({block:'start'});pintar();});
   document.getElementById('res-refazer').addEventListener('click',()=>location.reload());
 }
 // Certificado do curso: liberado com os cinco módulos concluídos; o nome fica só neste navegador.
